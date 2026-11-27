@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optiland-hybrid-e2e-optics"
+version = "0.1.0"
+description = "End-to-End Differentiable Hybrid Refractive-Diffractive Computational Imaging on Optiland for Achromatic Extended Depth of Field (EDoF)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Guangyao Zhang", email = "xjtu521@qq.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "optiland>=0.6.0",
+    "torch>=2.2",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

@@ -1,0 +1,35 @@
+seed: 42
+
+optics:
+  material: N-F2
+  epd_mm: 4.0
+  norm_radius_mm: 2.2
+  init_r1_mm: 9.5
+  init_r2_mm: -32.0
+  init_thickness_mm: 2.4
+  init_bfd_mm: 10.6
+  target_efl_mm: 12.0
+  wavelengths_um: [0.640, 0.550, 0.460]   # R, G, B order matching RGB image channels
+  depths_m: [0.35, 0.55, 0.90, 1.80, 10.0] # ~2.8 diopters continuous EDoF range
+  num_rays_ring_train: 6                  # 127 rays/channel/depth -> fast & smooth KDE PSF
+  num_rays_ring_eval: 9                   # 271 rays/channel/depth -> high-res evaluation PSF
+
+sensor:
+  psf_size: 33
+  pixel_pitch_um: 4.0
+  read_noise_std: 0.008
+  shot_noise_scale: 0.006
+
+dataset:
+  image_size: 128
+  n_train: 32
+  n_val: 12
+
+training:
+  optical_only_steps: 300
+  optical_lr: 0.040
+  e2e_steps: 200
+  optics_lr: 0.025
+  decoder_lr: 0.004
+  batch_size: 4
+  init_cubic_alpha: 28.0                  # Dowski-Cathey cubic phase init (rad) for F/3.0 EDoF regimes
