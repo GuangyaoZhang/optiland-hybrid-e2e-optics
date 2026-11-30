@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 import time
@@ -21,11 +22,45 @@ from hybrid_e2e_optics.plotting import (
 from hybrid_e2e_optics.trainer import RegimeResult, train_end_to_end, train_optical_only
 
 
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Run the 5-regime thick refractive-diffractive E2E EDoF benchmark."
+    )
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=None,
+        help="Path to YAML configuration (default: configs/e2e_edof.yaml).",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=None,
+        help="Directory for JSON/CSV summaries and figures (default: results/).",
+    )
+    parser.add_argument(
+        "--seed",
+        type=int,
+        default=None,
+        help="Optional random seed override.",
+    )
+    parser.add_argument(
+        "--skip-plots",
+        action="store_true",
+        help="Skip figure generation after saving JSON/CSV summaries.",
+    )
+    return parser.parse_args()
+
+
 def main() -> None:
+    args = parse_args()
     t0 = time.perf_counter()
     root = Path(__file__).resolve().parents[1]
-    cfg_raw = yaml.safe_load((root / "configs" / "e2e_edof.yaml").read_text())
-    results_dir = root / "results"
+    cfg_path = args.config if args.config is not None else (root / "configs" / "e2e_edof.yaml")
+    cfg_raw = yaml.safe_load(cfg_path.read_text())
+    if args.seed is not None:
+        cfg_raw["seed"] = int(args.seed)
+    results_dir = args.output_dir if args.output_dir is not None else (root / "results")
     fig_dir = results_dir / "figures"
     fig_dir.mkdir(parents=True, exist_ok=True)
 
@@ -200,26 +235,27 @@ def main() -> None:
     pd.DataFrame(rows).to_csv(results_dir / "per_depth_metrics.csv", index=False)
 
     # Generate all 4 publication-grade figures
-    print("[Plots] Generating all 4 publication figures...", flush=True)
-    plot_hybrid_system_and_phase(
-        results["pure_refractive"],
-        results["hybrid_optical_only"],
-        results["e2e_hybrid_neural"],
-        fig_dir / "fig1_hybrid_system_and_phase.png",
-    )
-    plot_depth_psf_and_mtf_grid(
-        results,
-        fig_dir / "fig2_depth_psf_and_mtf_grid.png",
-    )
-    plot_psnr_ssim_across_depths(
-        results,
-        fig_dir / "fig3_psnr_ssim_across_depths.png",
-    )
-    plot_visual_reconstructions(
-        results,
-        charts,
-        fig_dir / "fig4_visual_reconstructions.png",
-    )
+    if not args.skip_plots:
+        print("[Plots] Generating all 4 publication figures...", flush=True)
+        plot_hybrid_system_and_phase(
+            results["pure_refractive"],
+            results["hybrid_optical_only"],
+            results["e2e_hybrid_neural"],
+            fig_dir / "fig1_hybrid_system_and_phase.png",
+        )
+        plot_depth_psf_and_mtf_grid(
+            results,
+            fig_dir / "fig2_depth_psf_and_mtf_grid.png",
+        )
+        plot_psnr_ssim_across_depths(
+            results,
+            fig_dir / "fig3_psnr_ssim_across_depths.png",
+        )
+        plot_visual_reconstructions(
+            results,
+            charts,
+            fig_dir / "fig4_visual_reconstructions.png",
+        )
 
     print(f"[Done] Hybrid E2E Optics benchmark completed in {(time.perf_counter() - t0) / 60.0:.2f} min.", flush=True)
 
