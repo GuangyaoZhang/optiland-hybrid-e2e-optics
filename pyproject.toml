@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "optiland-hybrid-e2e-optics"
-version = "0.1.0"
-description = "End-to-End Differentiable Hybrid Refractive-Diffractive Computational Imaging on Optiland for Achromatic Extended Depth of Field (EDoF)"
+name = "hybrid-edof"
+version = "0.2.0"
+description = "Joint thick-lens and diffractive phase design for extended depth of field"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Guangyao Zhang", email = "xjtu521@qq.com" }]

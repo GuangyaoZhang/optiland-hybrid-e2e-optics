@@ -1,8 +1,8 @@
-# optiland-hybrid-e2e-optics
+# hybrid-edof
 
 **End-to-End Co-Design of Thick Refractive–Diffractive Hybrid Optics and Differentiable Deconvolution / Neural Reconstruction in Optiland**
 
-[![CI](https://github.com/GuangyaoZhang/optiland-hybrid-e2e-optics/actions/workflows/ci.yml/badge.svg)](https://github.com/GuangyaoZhang/optiland-hybrid-e2e-optics/actions/workflows/ci.yml)
+[![CI](https://github.com/GuangyaoZhang/hybrid-edof/actions/workflows/ci.yml/badge.svg)](https://github.com/GuangyaoZhang/hybrid-edof/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
 [![Optiland](https://img.shields.io/badge/Optiland-Differentiable%20Ray%20Tracing-0b7285.svg)](https://github.com/HarrisonOptical/optiland)
@@ -12,7 +12,7 @@
 
 Conventional end-to-end (E2E) deep optics benchmarks typically collapse imaging optics into a **thin-lens paraxial Fourier phase mask**, ignoring real finite-thickness glass refraction, curved surface Snell refraction, material dispersion curves, and chief-ray/marginal-ray propagation geometry. Conversely, classical lens design optimizes geometric spot size alone—ignoring the downstream image reconstruction pipeline and suffering from severe optical transfer function (OTF) nulls under defocus.
 
-**`optiland-hybrid-e2e-optics`** bridges these two worlds by coupling **exact finite-thickness refractive ray tracing** and **generalized Snell diffractive phase surfaces** in [Optiland](https://github.com/HarrisonOptical/optiland) directly into PyTorch differentiable imaging decoders. We conduct a controlled five-regime ablation study on a compact **F/3.0, 12 mm EFL N-F2 thick-lens + diffractive phase camera** spanning a continuous **2.8-diopter Extended Depth of Field (EDoF)** range ($0.35\text{ m} \to 10.0\text{ m}$) across RGB wavelengths ($640, 550, 460\text{ nm}$):
+**`hybrid-edof`** bridges these two worlds by coupling **exact finite-thickness refractive ray tracing** and **generalized Snell diffractive phase surfaces** in [Optiland](https://github.com/HarrisonOptical/optiland) directly into PyTorch differentiable imaging decoders. We conduct a controlled five-regime ablation study on a compact **F/3.0, 12 mm EFL N-F2 thick-lens + diffractive phase camera** spanning a continuous **2.8-diopter Extended Depth of Field (EDoF)** range ($0.35\text{ m} \to 10.0\text{ m}$) across RGB wavelengths ($640, 550, 460\text{ nm}$):
 
 1. **NaN-Free Smooth Cartesian Diffractive Phase Surface (`SmoothHybridPhaseProfile`)**: Replaces the $r = \sqrt{x^2 + y^2}$ origin gradient singularity ($\partial r / \partial x \big|_{(0,0)} = 0/0$) present in polar phase profiles with a smooth Cartesian polynomial combining even radial achromatizing terms and Dowski–Cathey cubic/quintic wavefront-coding terms.
 2. **Exact End-to-End Differentiability**: Gradients flow cleanly from pixel-level image reconstruction loss through **Reflect-Padded Conv2D + Poisson–Gaussian Sensor Noise + Differentiable Frequency-Domain Wiener / ResUNet Decoding** all the way back to **thick glass curvatures ($c_1, c_2$), back focal distance (BFD), and diffractive phase coefficients**, verified to `< 0.1%` relative error against central finite differences (`tests/test_gradients_e2e.py`).
@@ -110,7 +110,7 @@ All metrics below are from a single reproducible run (`configs/e2e_edof.yaml`, s
 ## Repository Structure
 
 ```text
-optiland-hybrid-e2e-optics/
+hybrid-edof/
 ├── configs/
 │   └── e2e_edof.yaml                     # Full camera, sensor, dataset & training configuration
 ├── experiments/
@@ -140,8 +140,8 @@ optiland-hybrid-e2e-optics/
 
 ```bash
 # 1. Clone repository
-git clone https://github.com/GuangyaoZhang/optiland-hybrid-e2e-optics.git
-cd optiland-hybrid-e2e-optics
+git clone https://github.com/GuangyaoZhang/hybrid-edof.git
+cd hybrid-edof
 
 # 2. Install into an existing Python 3.12+ environment with PyTorch & Optiland
 pip install -e . --no-deps
@@ -170,11 +170,11 @@ PYTHONPATH=src python3 experiments/run_e2e_study.py
 If you find this benchmark or `SmoothHybridPhaseProfile` useful in your research, please cite:
 
 ```bibtex
-@software{zhang2026optiland_hybrid_e2e,
+@software{zhang2026hybrid_edof,
   author       = {Zhang, Guangyao},
-  title        = {optiland-hybrid-e2e-optics: End-to-End Co-Design of Thick Refractive-Diffractive Hybrid Optics and Neural Deconvolution in Optiland},
+  title        = {hybrid-edof: End-to-End Co-Design of Thick Refractive-Diffractive Hybrid Optics and Neural Deconvolution in Optiland},
   year         = {2026},
-  url          = {https://github.com/GuangyaoZhang/optiland-hybrid-e2e-optics},
+  url          = {https://github.com/GuangyaoZhang/hybrid-edof},
   note         = {Built on open-source Optiland and PyTorch}
 }
 ```
