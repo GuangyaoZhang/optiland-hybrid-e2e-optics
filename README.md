@@ -2,6 +2,7 @@
 
 **End-to-End Co-Design of Thick Refractive–Diffractive Hybrid Optics and Differentiable Deconvolution / Neural Reconstruction in Optiland**
 
+[![CI](https://github.com/GuangyaoZhang/optiland-hybrid-e2e-optics/actions/workflows/ci.yml/badge.svg)](https://github.com/GuangyaoZhang/optiland-hybrid-e2e-optics/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.x-ee4c2c.svg)](https://pytorch.org/)
 [![Optiland](https://img.shields.io/badge/Optiland-Differentiable%20Ray%20Tracing-0b7285.svg)](https://github.com/HarrisonOptical/optiland)
